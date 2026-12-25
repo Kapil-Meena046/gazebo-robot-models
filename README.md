@@ -18,3 +18,7 @@ Beginner-friendly robotics simulation project using **Gazebo** and **SDF (Simula
 ## Author
 Kapil Meena — ECE graduate learning robotics from zero.
 YouTube: [@KapilMeena-k8t3u](https://www.youtube.com/@KapilMeena-k8t3u)
+
+## Keyboard Robot Project
+
+See [`keyboard-robot/`](keyboard-robot/) — a keyboard-controlled robot car in Gazebo using ROS 2 and SDF, with model, teleoperation script and step-by-step run instructions.
