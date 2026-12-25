@@ -18,14 +18,38 @@ ros2-gazebo-keyboard-robot/
 └── README.md
 ```
 
-## How to run
-1. Install ROS 2 and Gazebo on Ubuntu.
-2. Launch Gazebo and insert the model from `keyboard-robot/models/keyboard_robot/model.sdf`.
-3. Run the teleoperation node:
-   ```bash
-   python3 keyboard-robot/scripts/keyboard_teleop.py
-   ```
-4. Drive with **W** (forward), **S** (backward), **A** (left), **D** (right), **Space** (stop).
+## How to run (Gazebo Classic + ROS 2)
+
+> Note: just inserting the model into Gazebo will not connect ROS 2. Start Gazebo through ROS 2 as below.
+
+**Terminal 1 — start Gazebo with ROS 2**
+```bash
+source /opt/ros/$ROS_DISTRO/setup.bash
+ros2 launch gazebo_ros gazebo.launch.py
+```
+If `$ROS_DISTRO` is empty, replace it with your version (for example `humble` or `jazzy`).
+
+**Terminal 2 — spawn the robot**
+From the cloned `gazebo-robot-models` folder:
+```bash
+source /opt/ros/$ROS_DISTRO/setup.bash
+ros2 run gazebo_ros spawn_entity.py -entity keyboard_robot -file keyboard-robot/models/keyboard_robot/model.sdf
+```
+
+**Terminal 3 — drive with keys**
+```bash
+source /opt/ros/$ROS_DISTRO/setup.bash
+python3 keyboard-robot/scripts/keyboard_teleop.py
+```
+Drive with **W** (forward), **S** (backward), **A** (left), **D** (right), **Space** (stop), **Q** (quit). Keep this terminal selected while pressing keys.
+
+### Troubleshooting
+If the robot does not move, check your versions:
+```bash
+ros2 pkg list | grep gazebo_ros
+gazebo --version
+```
+New Gazebo (`gz sim`) uses a different plugin system from Gazebo Classic.
 
 ## Tools used
 ROS 2 · Gazebo · SDF · Python · Ubuntu/Linux
