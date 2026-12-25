@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="keyboard_robot">
+    <pose>0 0 0.1 0 0 0</pose>
+    <link name="chassis">
+      <pose>0 0 0.05 0 0 0</pose>
+      <inertial><mass>2.0</mass></inertial>
+      <collision name="chassis_collision">
+        <geometry><box><size>0.4 0.25 0.1</size></box></geometry>
+      </collision>
+      <visual name="chassis_visual">
+        <geometry><box><size>0.4 0.25 0.1</size></box></geometry>
+        <material><ambient>0.1 0.4 0.8 1</ambient><diffuse>0.1 0.4 0.8 1</diffuse></material>
+      </visual>
+    </link>
+    <link name="left_wheel">
+      <pose>0 0.16 0 1.5708 0 0</pose>
+      <inertial><mass>0.3</mass></inertial>
+      <collision name="left_wheel_collision">
+        <geometry><cylinder><radius>0.08</radius><length>0.04</length></cylinder></geometry>
+      </collision>
+      <visual name="left_wheel_visual">
+        <geometry><cylinder><radius>0.08</radius><length>0.04</length></cylinder></geometry>
+      </visual>
+    </link>
+    <link name="right_wheel">
+      <pose>0 -0.16 0 1.5708 0 0</pose>
+      <inertial><mass>0.3</mass></inertial>
+      <collision name="right_wheel_collision">
+        <geometry><cylinder><radius>0.08</radius><length>0.04</length></cylinder></geometry>
+      </collision>
+      <visual name="right_wheel_visual">
+        <geometry><cylinder><radius>0.08</radius><length>0.04</length></cylinder></geometry>
+      </visual>
+    </link>
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>chassis</parent><child>left_wheel</child>
+      <axis><xyz>0 1 0</xyz></axis>
+    </joint>
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>chassis</parent><child>right_wheel</child>
+      <axis><xyz>0 1 0</xyz></axis>
+    </joint>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.32</wheel_separation>
+      <wheel_diameter>0.16</wheel_diameter>
+      <command_topic>cmd_vel</command_topic>
+    </plugin>
+  </model>
+</sdf>
